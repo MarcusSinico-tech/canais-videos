@@ -198,8 +198,15 @@
       <span class="eyebrow">Treino rápido</span>
       <h2 class="sec-title" id="frases-t">Frases dos últimos vídeos</h2>
       <p class="sec-lead">Leia em voz alta. Toque na frase para ver quando usar.</p>
-      <ol class="phrases" id="lista"></ol>
-      <noscript><p class="hint">Ative o JavaScript para ver as frases.</p></noscript>
+      <ol class="phrases" id="lista">
+        <li class="phrase" data-open="false"><button type="button" aria-expanded="false" aria-controls="tip-0"><span class="num" aria-hidden="true">01</span><span class="en" lang="en">Can I ask a question?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tip" id="tip-0"><div><p>Em inglês você ask uma pergunta, não make.</p></div></div></li>
+        <li class="phrase" data-open="false"><button type="button" aria-expanded="false" aria-controls="tip-1"><span class="num" aria-hidden="true">02</span><span class="en" lang="en">I&#x27;m very interested in this project.</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tip" id="tip-1"><div><p>&quot;I&#x27;m interesting&quot; quer dizer &quot;eu sou interessante&quot;.</p></div></div></li>
+        <li class="phrase" data-open="false"><button type="button" aria-expanded="false" aria-controls="tip-2"><span class="num" aria-hidden="true">03</span><span class="en" lang="en">Can you send me the information?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tip" id="tip-2"><div><p>Information não tem plural: nada de &quot;informations&quot;.</p></div></div></li>
+        <li class="phrase" data-open="false"><button type="button" aria-expanded="false" aria-controls="tip-3"><span class="num" aria-hidden="true">04</span><span class="en" lang="en">I have a meeting at 3 PM.</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tip" id="tip-3"><div><p>Reunião de trabalho é meeting. Reunion é reencontro de família ou turma.</p></div></div></li>
+        <li class="phrase" data-open="false"><button type="button" aria-expanded="false" aria-controls="tip-4"><span class="num" aria-hidden="true">05</span><span class="en" lang="en">My relatives are coming for Christmas.</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tip" id="tip-4"><div><p>Parents são só pai e mãe. Parentes são relatives.</p></div></div></li>
+        <li class="phrase" data-open="false"><button type="button" aria-expanded="false" aria-controls="tip-5"><span class="num" aria-hidden="true">06</span><span class="en" lang="en">Sorry I&#x27;m late. Traffic was terrible.</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tip" id="tip-5"><div><p>Chegou atrasado? Peça desculpa curta e siga em frente.</p></div></div></li>
+        <li class="phrase" data-open="false"><button type="button" aria-expanded="false" aria-controls="tip-6"><span class="num" aria-hidden="true">07</span><span class="en" lang="en">Actually, I can&#x27;t make it today.</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tip" id="tip-6"><div><p>Actually é &quot;na verdade&quot;. &quot;Atualmente&quot; é currently.</p></div></div></li>
+      </ol>
       <p class="hint">Uma frase nova todo dia no YouTube e no TikTok.</p>
     </section>
 
@@ -249,29 +256,10 @@
 
 <script>
 (function(){
-  // Frases dos vídeos: atualize esta lista a cada lote.
-  var FRASES=[
-    ["Can I ask a question?","Em inglês você ask uma pergunta, não make."],
-    ["I'm very interested in this project.","\"I'm interesting\" quer dizer \"eu sou interessante\"."],
-    ["Can you send me the information?","Information não tem plural: nada de \"informations\"."],
-    ["I have a meeting at 3 PM.","Reunião de trabalho é meeting. Reunion é reencontro de família ou turma."],
-    ["My relatives are coming for Christmas.","Parents são só pai e mãe. Parentes são relatives."],
-    ["Sorry I'm late. Traffic was terrible.","Chegou atrasado? Peça desculpa curta e siga em frente."],
-    ["Actually, I can't make it today.","Actually é \"na verdade\". \"Atualmente\" é currently."]
-  ];
-  var lista=document.getElementById('lista');
-  FRASES.forEach(function(f,i){
-    var li=document.createElement('li'); li.className='phrase'; li.dataset.open='false';
-    var id='tip-'+i;
-    li.innerHTML='<button type="button" aria-expanded="false" aria-controls="'+id+'">'+
-      '<span class="num" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span><span class="en" lang="en"></span>'+
-      '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'+
-      '<div class="tip" id="'+id+'"><div><p></p></div></div>';
-    li.querySelector('.en').textContent=f[0];
-    li.querySelector('p').textContent=f[1];
+  // Abre e fecha a dica de cada frase.
+  document.querySelectorAll('.phrase').forEach(function(li){
     var b=li.querySelector('button');
     b.addEventListener('click',function(){var o=li.dataset.open!=='true';li.dataset.open=String(o);b.setAttribute('aria-expanded',String(o))});
-    lista.appendChild(li);
   });
 
   // Barra fixa no celular: aparece quando o botão do topo sai da tela.
