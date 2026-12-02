@@ -86,6 +86,17 @@
   .points svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--teal)}
   .offer-cta{min-width:min(100%,280px)}
   .offer-cta .btn{width:100%}
+  .offer{grid-template-columns:1fr}
+  .offer-media{margin:-22px -22px 4px;border-radius:var(--r-lg) var(--r-lg) 0 0;overflow:hidden;background:#0b0b0c;aspect-ratio:4/3;display:grid;place-items:center}
+  .offer-media img{width:100%;height:100%;object-fit:contain;display:block;outline:1px solid rgba(255,255,255,.08);outline-offset:-1px}
+  .offer-media.light{background:#f3f1ec}
+  .offer-media.light img{object-fit:contain}
+  @media(min-width:760px){
+    .offer{grid-template-columns:240px 1fr;align-items:center;column-gap:28px;row-gap:16px}
+    .offer-media{grid-row:span 2}
+    .offer-cta{grid-column:2;max-width:340px}
+    .offer-media{margin:0;border-radius:14px;aspect-ratio:1/1}
+  }
   .alt-offer{margin-top:14px;background:transparent}
   .btn-ghost{background:transparent;color:var(--led);border:1.5px solid var(--led)}
   .btn-ghost:hover{background:rgba(255,176,32,.08)}
@@ -174,7 +185,8 @@
       <p class="sec-lead">Os vídeos resolvem a frase do dia. Para praticar todo dia, escolha o formato que combina com você: app, biblioteca para estudar sozinho ou curso completo.</p>
 
       <article class="offer">
-        <div>
+        <div class="offer-media" style="background:radial-gradient(circle at 50% 40%,#2a45a8,#142151)"><img src="/img/speakai.webp" alt="Capa do Método SpeakAI" width="600" height="500" loading="lazy" decoding="async"></div>
+                <div>
           <ul class="chips" aria-label="Destaques">
             <li>App no celular</li>
             <li>Pagamento único</li>
@@ -197,7 +209,8 @@
       </article>
 
       <article class="offer alt-offer">
-        <div>
+        <div class="offer-media light"><img src="/img/biblioteca.webp" alt="Planner e audiobook da Biblioteca do Autodidata" width="720" height="720" loading="lazy" decoding="async"></div>
+                <div>
           <ul class="chips" aria-label="Destaques">
             <li>Plano de estudo guiado</li>
             <li>Para estudar sozinho</li>
@@ -209,7 +222,7 @@
           </ul>
         </div>
         <div class="offer-cta">
-          <a class="btn btn-ghost" data-cta="biblioteca" href="/ir/biblioteca" target="_blank" rel="noopener sponsored">
+          <a class="btn btn-ghost" data-cta="biblioteca" href="/biblioteca/">
             Ver a biblioteca
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
@@ -218,7 +231,8 @@
       </article>
 
       <article class="offer alt-offer">
-        <div>
+        <div class="offer-media" style="background:#9bbaf9"><img src="/img/efl.webp" alt="Capa do curso English For Life" width="600" height="600" loading="lazy" decoding="async"></div>
+                <div>
           <ul class="chips" aria-label="Destaques">
             <li>Do básico ao avançado</li>
             <li>Professores nativos</li>
